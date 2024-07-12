@@ -1,0 +1,61 @@
+scan_to_scan_filter_chain:
+  ros__parameters:
+    # filter1:
+      # name: shadows
+      # type: laser_filters/ScanShadowsFilter
+      # params:                                         #The filter helps eliminate readings that appear beyond the edge due to the light scattering off the corner.
+      #   min_angle: 10.0                               #double
+      #   max_angle: 170.0                              #double
+      #   neighbors: 20                                 #int
+      #   window: 1                                     #int
+    
+    # filter2:
+    #   name: angle
+    #   type: laser_filters/LaserScanAngularBoundsFilter
+    #   params:                                         #scan with a range of boundary angle
+    #     lower_angle: 0.0                              #radian
+    #     upper_angle: 0.2                              #radian
+
+    # filter3: 
+    #   name: interpolation                             # used to estimate values between known data points.The InterpolationFilter utilizes this technique to fill in these "holes" with predicted values.
+    #   type: laser_filters/InterpolationFilter         #no params required
+
+    # filter4:
+    #   name: intensity
+    #   type: laser_filters/LaserScanIntensityFilter    # leaving the intensity of light that reflects beyond the lower and upper threshold
+    #   params:
+    #     lower_threshold: 100.0                        #double
+    #     upper_threshold: 100000.0                     #double
+    #     disp_histogram: 0                             #int
+    
+    # filter5: 
+    #   name: range
+    #   type: laser_filters/LaserScanRangeFilter
+    #   params:
+    #     use_message_range_limits: false               #max and min range from laser scan. if true, there is no need to give the rest of the parameters
+    #     lower_threshold: 8.0                         
+    #     upper_threshold: 10.0                         #doule
+    #     lower_replacement_value: -.inf                #double
+    #     upper_replacement_value: .inf                 #double
+
+    # filter6:
+    #     name: box
+    #     type: laser_filters/LaserScanBoxFilter         #the LaserScanBoxFilter helps eliminate data clutter caused by the robot itself or objects very close to it.
+    #     params:
+    #       box_frame: base_link
+    #       min_x: -1.0
+    #       max_x: 1.0
+    #       min_y: -1.0
+    #       max_y: 1.0
+    #       min_z: -1.0
+    #       max_z: 1.0
+
+
+    # filter7:
+    #   name: angle                                        # reflections from small particles or surface irregularities can create false readings in the scan data.
+    #   type: laser_filters/LaserScanAngularBoundsFilterInPlace
+    #   params:
+    #     lower_angle: 0.685398163                       #radians
+    #     upper_angle: 0.885398163                       #radians
+
+      

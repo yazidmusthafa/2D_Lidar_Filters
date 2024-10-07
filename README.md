@@ -13,6 +13,7 @@ sudo make install
 
 
 For /dev/ttyUSB0 issue
+-----------------------
 
 sudo udevadm control --reload-rules
 
